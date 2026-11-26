@@ -1,6 +1,6 @@
-# Báo cáo Day 14 — <Họ và tên> — <MSSV>
+# Báo cáo Day 14 — NguyenDangKhoa-2A202603168
 
-> Sao chép file này thành `report/individual/<MSSV>_<HoTen>.md` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
+> Sao chép file này thành `NguyenDangKhoa-2A202603168` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
 
 - Mã học viên dùng với `--student`: `<ID>`
 - `seed_tag` trong `frames_A.txt`: `<...>`
@@ -9,8 +9,8 @@
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: ...
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): ...
+- Tham số tôi nghĩ giảm công sửa nhiều nhất: 0.5
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Tham số 0.5 giảm việc nhận diện nhầm các box car và box cyclist ở các hàng rào và hàng cây
 
 ## 2. Tập A: sửa tay và tune
 
