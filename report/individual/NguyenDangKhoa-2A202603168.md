@@ -2,8 +2,8 @@
 
 > Sao chép file này thành `NguyenDangKhoa-2A202603168` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
 
-- Mã học viên dùng với `--student`: `<ID>`
-- `seed_tag` trong `frames_A.txt`: `<...>`
+- Mã học viên dùng với `--student`: `168`
+- `seed_tag` trong `frames_A.txt`: `393590736f`
 
 ## 1. Dự đoán trước sweep (bước 5b)
 
@@ -16,30 +16,35 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
-| Gốc | | | | |
-| `best_config.json` | | | | |
+| Gốc (`score_thr=0.1`, `min_points=0`) | 62 | 0 | 7 | 22.1 |
+| `best_config.json` (`score_thr=0.4`, `min_points=5`) | 21 | 3 | 6 | 12.3 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
-- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+Kết quả leave-one-out (chọn cấu hình trên hai frame, chấm trên frame còn lại):
+
+- `s01f30`: chọn `0.4/5`, chi phí 5.0 (tốt nhất trên frame này là 4.2).
+- `s03f46`: chọn `0.5/0`, chi phí 6.3 (tốt nhất là 5.2).
+- `s04f53`: chọn `0.4/5`, chi phí 2.1 (tốt nhất là 1.4).
+
+Cấu hình được chọn thay đổi khi bỏ từng frame. Dùng `0.4/5` cho tập B vì nó có chi phí thấp nhất cùng với bốn cấu hình khác trên tập A, và cần thêm ít hộp hơn so với các cấu hình dùng ngưỡng 0.5.
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_<ID>/compare/<frame>.jpg)
+![So sánh cấu hình gốc và cấu hình đã tune trên frame s03f46](../../d14_168/compare/s03f46.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo giảm **44%** công sửa trên tập A, từ 22.1 xuống 12.3. Riêng frame `s03f46` giảm từ 9.9 xuống 5.2.
+- Dự đoán ở mục 1 đúng về xu hướng giảm hộp thừa. Ngưỡng 0.5 giảm số hộp cần xóa từ 62 xuống 11 nhưng cần thêm 6 hộp và sửa 6 hộp. Cấu hình `0.4/5` cần xóa 21, thêm 3 và sửa 6 hộp. Hai cấu hình có cùng chi phí 12.3 vì thao tác thêm hộp có trọng số cao hơn thao tác xóa.
 
 ## 4. Tập B
 
-Số đo từ `scripts/pp_prelabel.py --frames d14_<ID>/frames_B.txt --config d14_<ID>/best_config.json --gt d14_<ID>/ref_B.json`:
+Số đo trên 12 frame, dùng `best_config.json` và nhãn tham chiếu `ref_B.json`:
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| 123 | 14 | 18 | 59.9 |
 
-- Loại box tốn công sửa nhất ở tập B: ...
+Xóa hộp dự đoán thừa chiếm nhiều công nhất theo thước đo của bài (36.9 điểm). `s05f43` là frame tốn công nhất (14.9 điểm), với 8 hộp cần xóa, 9 cần thêm và 7 cần sửa.
 
 ## 5. Giới hạn
 
-- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): ...
+- Tập A chỉ có 3 frame và cấu hình được chọn thay đổi trong kiểm tra leave-one-out.
+- Chi phí được tính theo trọng số của thao tác xóa, thêm và sửa hộp. Bài đo này chưa ghi thời gian thao tác thực tế trên CVAT.
